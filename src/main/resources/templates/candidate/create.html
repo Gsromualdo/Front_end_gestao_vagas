@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Cadastro do Candidato</title>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex items-center justify-center">
+
+<form   id="submitForm"
+        th:action="@{/candidate/create}"
+        method="post"
+        class="flex flex-row gap-24 items-center"
+        th:object="${candidate}">
+
+
+    <div class="space-y-8 bg-zinc-950 rounded-md p-10">
+        <p class="text-white">Candidato crie sua conta gratuitamente</p>
+        <input
+                type="text"
+                name="username"
+                th:field="*{username}"
+                placeholder="Digite seu usuário"
+                class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2"
+        >
+
+        <input
+                type="text"
+                name="name"
+                th:field="*{name}"
+                placeholder="Digite seu nome"
+                class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2"
+        >
+
+        <input
+                type="email"
+                name="email"
+                th:field="*{email}"
+                placeholder="E-mail"
+                class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2"
+        >
+
+        <input
+                type="password"
+                name="password"
+                id="password"
+                th:field="*{password}"
+                placeholder="Senha"
+                class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2"
+        >
+        <input
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
+                placeholder="Confirme sua senha"
+                class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2"
+        >
+        <textarea name="description" class="bg-gray-50 text-gray-900 rounded w-96 block p-3
+                focus:outline-none focus:ring-green-600 focus:ring-2" placeholder="Digite uma breve descrição sobre você" th:field="*{description}"></textarea>
+
+
+        <p class="text-red-400" th:if="${error_message}" th:text="${error_message}"></p>        
+        <p class="text-red-400 hidden"id="password_error">As senhas não conferem</p>
+
+        <button
+                type="submit"
+                class="bg-green-900 w-96 p-4 rounded text-white hover:bg-green-700"
+        >
+            Cadastre-se
+        </button>
+
+        <p class="text-white">Já tem uma conta?: <a href="/candidate/login"
+                        class=" text-center text-green-700 underline underline-offset-2 hover:text-green-600">
+                        Faça o seu Login aqui
+                      </a>
+                    </p>
+
+    </div>
+    <div class="text-white max-w-80 text-6xl flex items-center">
+        Gestão de vagas
+    </div>
+
+</form>
+
+</body>
+
+<script>
+    document.getElementById("submitForm").addEventListener("submit", (event)=> {
+        var password = document.getElementById("password").value;
+        var confirmPassword = document.getElementById("confirmPassword").value;
+
+
+        if(password !=confirmPassword){
+            document.getElementById("password_error").classList.remove("hidden");
+            event.preventDefault();
+        }
+    }) 
+ 
+</script>
+</html>
